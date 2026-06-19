@@ -1,0 +1,40 @@
+{
+  "name": "Bookshelf",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+
+  // Forward the FastAPI port so you can open http://localhost:8000 in your browser
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Bookshelf App",
+      "onAutoForward": "openBrowser"
+    }
+  },
+
+  // Install Python dependencies automatically when the container starts
+  "postCreateCommand": "pip install -r requirements.txt",
+
+  // Useful VSCode extensions inside the container
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",           // Python language support
+        "ms-python.pylint",           // Linting
+        "charliermarsh.ruff",         // Fast Python formatter/linter
+        "mtxr.sqliteviewer",          // View your SQLite database visually
+        "humao.rest-client"           // Test your API endpoints from inside VSCode
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "editor.formatOnSave": true,
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff"
+        }
+      }
+    }
+  },
+
+  // Mount the project root into the container
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace"
+}

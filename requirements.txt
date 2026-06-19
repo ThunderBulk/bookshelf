@@ -1,0 +1,6 @@
+fastapi==0.115.0
+uvicorn==0.30.6
+jinja2==3.1.4
+httpx==0.27.2        # For calling Open Library API
+aiosqlite==0.20.0    # Async SQLite driver
+python-multipart==0.0.9

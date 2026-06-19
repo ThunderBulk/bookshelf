@@ -1,0 +1,17 @@
+# Environment
+.env
+
+# SQLite database
+data/
+
+# Tailscale state
+ts/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Config (contains Tailscale serve.json with sensitive paths)
+config/
